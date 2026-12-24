@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Persona cPostal="513">
+    <nombre_poblacion>VITORIA-GASTEIZ</nombre_poblacion>
+    <nombre_municipio>GASTEIZ</nombre_municipio>
+    <nombre_provincia>VITORIA ALAVA</nombre_provincia>
+    <nombre_persona>PAIS VASCO</nombre_persona>
+    <codigo_provincia>1</codigo_provincia>
+    <codigo_municipio>59</codigo_municipio>
+    <latitud>42.849</latitud>
+    <longitud>-2.6724</longitud>
+</Persona>
