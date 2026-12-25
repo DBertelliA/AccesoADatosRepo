@@ -1,0 +1,15 @@
+services:
+
+  adminer:
+    image: adminer
+    restart: "no"
+    ports:
+      - 8181:8080
+
+  db-Gesaca:
+    image: mysql:latest
+    restart: "no"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - 33307:3306
