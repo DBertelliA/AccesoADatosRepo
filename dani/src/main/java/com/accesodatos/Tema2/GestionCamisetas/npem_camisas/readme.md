@@ -91,6 +91,24 @@ CREATE TABLE `User` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 ```
-# Tened cuidado, hay una ley que nos obliga a tener un usuario en la base de datos durante 5 años, obligandonos a tener un atributo de activo o no
+> Tened cuidado, hay una ley que nos obliga a tener un usuario en la base de datos durante 5 años, obligandonos a tener un atributo de activo o no
+> 
+> Hay que utilizar Bcrypt
 
-# Hay que utilizar Bcrypt
+
+## Diseño de endpoints
+
+Ruta | verbo HTTP | Observaciones
+------- | ------- | -------
+/ | GET | Muestro el inicio de la tienda
+/auth/login | GET | Muestro el formulario de login
+/auth/login | POST | Recibe datos y crea sesion
+/auth/signin | GET | Muestra el formulario para crear usuario
+/auth/signin | POST | Recibe los datos del usuario y lo crea
+/auth/logout | GET | Cierra la sesion
+/auth/logout | POST | Cierra la sesion (Hacen lo mismo)
+/camiseta | GET | Muestra todas las camisetas
+/camiseta/{id} | GET | Muestra la camiseta con ese ID
+/camiseta/del/{id} | GET |  Muestra el formulario para borrar la camiseta con ese ID
+/camiseta/del/{id} | POST | Borra la camiseta con ese ID
+/carrito | GET | Muiestra los objetos que quieres comprar
