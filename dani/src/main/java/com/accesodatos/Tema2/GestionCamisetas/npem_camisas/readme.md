@@ -15,6 +15,7 @@ La informacion que necesito es:
     4. Marca
     5. Stock
     6. Categoria (Chica, Chico, unisex, niño, niña)
+    7. Activo
 2. Usuarios
     1. ID
     2. UserName
@@ -23,6 +24,7 @@ La informacion que necesito es:
     5. Telefono
     6. Dirección
     7. Activos
+    8. Tipo de usuario (Cliente, Operario)
 3. Pedidos
     1. ID
     2. Fecha
@@ -46,6 +48,7 @@ CREATE TABLE `Camisetas` (
   `Marca` varchar(50) NOT NULL,
   `Stock` int NOT NULL,
   `Categoria` enum('Chica','Chico','unisex','niño','niña') NOT NULL
+  `ACTIVO`BOOLEAN
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 ```
@@ -87,6 +90,7 @@ CREATE TABLE `User` (
   `Telefono` varchar(12) NOT NULL,
   `Direccion` varchar(50) NOT NULL,
   `ACTIVO`BOOLEAN,
+  `Categoria` enum('Cliente','Operario') NOT NULL,
   PRIMARY KEY (`ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -98,17 +102,41 @@ CREATE TABLE `User` (
 
 ## Diseño de endpoints
 
-Ruta | verbo HTTP | Observaciones
-------- | ------- | -------
-/ | GET | Muestro el inicio de la tienda
-/auth/login | GET | Muestro el formulario de login
-/auth/login | POST | Recibe datos y crea sesion
-/auth/signin | GET | Muestra el formulario para crear usuario
-/auth/signin | POST | Recibe los datos del usuario y lo crea
-/auth/logout | GET | Cierra la sesion
-/auth/logout | POST | Cierra la sesion (Hacen lo mismo)
-/camiseta | GET | Muestra todas las camisetas
-/camiseta/{id} | GET | Muestra la camiseta con ese ID
-/camiseta/del/{id} | GET |  Muestra el formulario para borrar la camiseta con ese ID
-/camiseta/del/{id} | POST | Borra la camiseta con ese ID
-/carrito | GET | Muiestra los objetos que quieres comprar
+Rutas y perfiles:
+
+Ruta | verbo HTTP | Observaciones | Perfil
+------- | ------- | ------- | ------- |
+/ | GET | Muestro el inicio de la tienda  |   Cualquiera
+/auth/login | GET | Muestro el formulario de login  | Cualquiera
+/auth/login | POST | Recibe datos y crea sesion | Cualquiera
+/auth/signin | GET | Muestra el formulario para crear usuario | Cualquiera
+/auth/signin | POST | Recibe los datos del usuario y lo crea  | Cualquiera
+/auth/logout | GET | Cierra la sesion | Cualquiera
+/auth/logout | POST | Cierra la sesion (Hacen lo mismo) | Cualquiera
+ . | ///CRUD CAMISETAS/// | .   | .
+/camiseta | GET | Muestra todas las camisetas para el cliente | CLIENTE
+/admin/camiseta | GET | Muestra todas las camisetas | OPERARIO
+/admin/camiseta/{id} | GET | Muestra la camiseta con ese ID | OPERARIO
+/admin/camiseta/del/{id} | GET |  Muestra el formulario para borrar la camiseta con ese ID  | OPERARIO
+/admin/camiseta/del/{id} | POST | Borra la camiseta con ese ID (Si no podemos eliminar, entonces, desactivamos el producto) | OPERARIO
+/admin/camiseta/add | GET |  Muestra el formulario para añadir la camiseta  | OPERARIO
+/admin/camiseta/add | POST | Añade la camiseta con la informacion del formulario  | OPERARIO
+/admin/camiseta/update/{id} | GET | Muestra un formulario para modificar una camiseta | OPERARIO
+/admin/camiseta/update/{id} | POST | Actualiza la camiseta seleccionada con los datos obtenidos del formulario  | OPERARIO
+ . | ///CARRITO/// | .    | .
+/carrito | GET | Muestra los objetos que quieres comprar | CLIENTE
+~~/carrito/add~~ | ~~POST~~ | ~~Añades una camiseta al carrito~~  | CLIENTE
+/carrito/add/camiseta/{id} | GET | Formualrio para añadir a mi carrito la camiseta con ese id y la cantidad (Se hace este u el anterior)  | CLIENTE
+/carrito/add/camiseta/{id} | POST | Añade a mi carrito la camiseta con ese id y su cantidad | CLIENTE
+/carrito/del/camiseta/{id} | GET | Formualrio eliminar de mi carrito una camiseta | CLIENTE
+/carrito/del/camiseta/{id} | POST | Accion de eliminacion de una camiseta del carro |   CLIENTE
+ . | ///Pagar/// | .  |   .
+/carro/procesar | GET | Formulario en donde se deberian insertar los datos  | CLIENTE
+/carro/procesar | POST | ENvio de la informacion de pago y compra del producto  | CLIENTE
+ . | ///PEDIDOS/// | .  |   .
+/admin/pedidos | GET | Muestra ***TODOS*** los pedidos | OPERARIO
+/admin/pedidos/estado/\[estado\] | GET | Muestra los pedidos con ciertos estados | OPERARIO
+/admin/pedidos/{id} | GET | Muestra un pedido para cambiarle el estado | OPERARIO
+/admin/pedidos/{id} | POST | Cambia un estado de un pedido | OPERARIO
+/pedido | GET | Muestra todos mis pedidos | CLIENTE
+/pedido/{id} | GET | Muestra el pedido con ese id | CLIENTE
