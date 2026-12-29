@@ -1,0 +1,54 @@
+doctype html
+html(lang="es")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Formulario para borrar camisetas
+    body 
+        
+        h2 Borrar camiseta
+        table(border=1)
+            thead
+                tr 
+                    th
+                        form(method="post")
+                            label(for="Talla") TALLA
+                            select(id="Talla", name="Talla", disable)
+                                option(value='xxs') xxs
+                                option(value='xs') xs
+                                option(value='s') s
+                                option(value='m') m
+                                option(value='l') l
+                                option(value='xl') xl
+                                option(value='xxl') xxl
+                            br
+                            label(for="Sexo") SEXO
+                            select(id="Sexo", name="Sexo", disable)
+                                option(value='Chica') Chica
+                                option(value='Chico') Chico
+                            br
+                            label(for="Color") COLOR
+                            input(id="Color", name="Color", type="color", disable)
+                            br
+                            label(for="Marca") MARCA
+                            input(id="Marca", name="Marca", type="text", disable)
+                            br
+                            label(for="Stock") STOCK
+                            input(id="Stock", name="Stock", type="number", disable)
+                            br
+                            label(for="Categoria") Categoria
+                            select(id="Categoria", name="Categoria", disable)
+                                option(value='Chica') Chica
+                                option(value='Chico') Chico
+                                option(value='unisex') unisex
+                                option(value='niño') niño
+                                option(value='niña') niña
+                            br
+                            label(for="Precio") PRECIO
+                            input(id="Precio", name="Precio", type="number", step="0.01", disable)
+                            br
+                            label(for="ACTIVO") ACTIVO
+                            input(id="ACTIVO", name="ACTIVO", type="checkbox", disable)
+                            br
+                            button(type="submit") Borrar
+                            button(type="reset") Cancelar

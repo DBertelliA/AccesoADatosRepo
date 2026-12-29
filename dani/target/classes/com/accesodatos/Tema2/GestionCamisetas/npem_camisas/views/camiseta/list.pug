@@ -1,0 +1,38 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Camisetas
+    body
+        h2 Listado de camisetas
+            table(border=1)
+                thead 
+                    tr 
+                        th ID 
+                        th Talla 
+                        th Sexo 
+                        th Color 
+                        th Marca 
+                        th Stock 
+                        th Precio
+                        th ACTIVO
+                        th editar
+                        th borrar
+                tbody
+                    each camiseta in camisetas
+                        tr 
+                            td=camiseta.ID 
+                            td=camiseta.Talla 
+                            td=camiseta.Sexo 
+                            td(bgcolor=camiseta.Color)=camiseta.Color
+                            td=camiseta.Marca 
+                            td=camiseta.Stock 
+                            td=camiseta.Precio 
+                            td=camiseta.ACTIVO==1 
+                            td
+                                a(href=`./edit/${camiseta.ID}`) Editar
+                            td
+                                a(href=`camiseta/del/${camiseta.ID}`) Borrar
+            p
+                a(href=" /admin/camiseta/add") Añadir una nueva camiseta           

@@ -1,30 +1,54 @@
 doctype html
-html(lang="en")
+html(lang="es")
     head
         meta(charset="UTF-8")
         meta(name="viewport", content="width=device-width, initial-scale=1.0")
         title Formulario para añadir camisetas
     body 
         
-        h2 Añador camiseta 
-            form(action="", method="post")
-            label(for="Talla") Talla    
-            input(id=Talla,type="text")
-            label(for="Sexo") SEXO 
-            input(id=Sexo,type="text")
-            label(for="Color") COLOR 
-            input(id=Color,type="text")
-            label(for="Marca") MARCA 
-            input(id=Marca,type="text")
-            label(for="Stock") STOCK
-            input(id=Stock,type="text")
-            label(for="Precio") PRECIO 
-            input(id=Precio,type="text")
-            label(for="ACTIVO") ACTIVO
-            input(id=ACTIVO,type="text") 
-        
-         
-        
-         
-        
-          
+        h2 Añadir camiseta
+        table(border=1)
+            thead
+                tr 
+                    th
+                        form(method="post")
+                            label(for="Talla") TALLA
+                            select(id="Talla", name="Talla", required)
+                                option(value='xxs') xxs
+                                option(value='xs') xs
+                                option(value='s') s
+                                option(value='m') m
+                                option(value='l') l
+                                option(value='xl') xl
+                                option(value='xxl') xxl
+                            br
+                            label(for="Sexo") SEXO
+                            select(id="Sexo", name="Sexo", required)
+                                option(value='Chica') Chica
+                                option(value='Chico') Chico
+                            br
+                            label(for="Color") COLOR
+                            input(id="Color", name="Color", type="color")
+                            br
+                            label(for="Marca") MARCA
+                            input(id="Marca", name="Marca", type="text")
+                            br
+                            label(for="Stock") STOCK
+                            input(id="Stock", name="Stock", type="number")
+                            br
+                            label(for="Categoria") Categoria
+                            select(id="Categoria", name="Categoria", required)
+                                option(value='Chica') Chica
+                                option(value='Chico') Chico
+                                option(value='unisex') unisex
+                                option(value='niño') niño
+                                option(value='niña') niña
+                            br
+                            label(for="Precio") PRECIO
+                            input(id="Precio", name="Precio", type="number", step="0.01")
+                            br
+                            label(for="ACTIVO") ACTIVO
+                            input(id="ACTIVO", name="ACTIVO", type="checkbox")
+                            br
+                            button(type="submit") Enviar
+                            button(type="reset") Cancelar

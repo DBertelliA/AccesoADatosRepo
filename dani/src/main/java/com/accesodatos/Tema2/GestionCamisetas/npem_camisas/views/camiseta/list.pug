@@ -25,12 +25,14 @@ html(lang="en")
                             td=camiseta.ID 
                             td=camiseta.Talla 
                             td=camiseta.Sexo 
-                            td=camiseta.Color 
+                            td(bgcolor=camiseta.Color)=camiseta.Color
                             td=camiseta.Marca 
                             td=camiseta.Stock 
                             td=camiseta.Precio 
-                            td=camiseta.ACTIVO 
+                            td=camiseta.ACTIVO==1 
                             td
-                                a(href=`camiseta/edit/${camiseta.ID}`) Editar
+                                a(href=`./edit/${camiseta.ID}`) Editar
                             td
                                 a(href=`camiseta/del/${camiseta.ID}`) Borrar
+            p
+                a(href=" /admin/camiseta/add") Añadir una nueva camiseta           

@@ -1,0 +1,54 @@
+doctype html
+html(lang="es")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Formulario para editar camisetas
+    body 
+        
+        h2 Editar camiseta
+        table(border=1)
+            thead
+                tr 
+                    th
+                        form(method="post")
+                            label(for="Talla") TALLA
+                            select(id="Talla", name="Talla", required, value=dato.Talla)
+                                option(value='xxs', selected = dato.Talla=='xxs') xxs
+                                option(value='xs', selected = dato.Talla=='xs') xs
+                                option(value='s', selected = dato.Talla=='s') s
+                                option(value='m', selected = dato.Talla=='m') m
+                                option(value='l', selected = dato.Talla=='l') l
+                                option(value='xl', selected = dato.Talla=='xl') xl
+                                option(value='xxl', selected = dato.Talla=='xxl') xxl
+                            br
+                            label(for="Sexo") SEXO
+                            select(id="Sexo", name="Sexo", required, value=dato.Sexo)
+                                option(value='Chica', selected = dato.Sexo=='Chica') Chica
+                                option(value='Chico', selected = dato.Sexo=='Chico') Chico
+                            br
+                            label(for="Color") COLOR
+                            input(id="Color", name="Color", type="color", value=dato.Color)
+                            br
+                            label(for="Marca") MARCA
+                            input(id="Marca", name="Marca", type="text", value=dato.Marca)
+                            br
+                            label(for="Stock") STOCK
+                            input(id="Stock", name="Stock", type="number", value=dato.Stock)
+                            br
+                            label(for="Categoria") Categoria
+                            select(id="Categoria", name="Categoria", required, value=dato.Categoria)
+                                option(value='Chica', selected = dato.Categoria=='Chica') Chica
+                                option(value='Chico', selected = dato.Categoria=='Chico') Chico
+                                option(value='unisex', selected = dato.Categoria=='unisex') unisex
+                                option(value='niño', selected = dato.Categoria=='niño') niño
+                                option(value='niña', selected = dato.Categoria=='niña') niña
+                            br
+                            label(for="Precio") PRECIO
+                            input(id="Precio", name="Precio", type="number", step="0.01", value=dato.Precio)
+                            br
+                            label(for="ACTIVO") ACTIVO
+                            input(id="ACTIVO", name="ACTIVO", type="checkbox", checked = value=dato.ACTIVO==1)
+                            br
+                            button(type="submit") Enviar
+                            button(type="reset") Cancelar

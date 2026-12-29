@@ -5,10 +5,13 @@ USE `camisetas`;
 CREATE TABLE `Camisetas` (
   `ID` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `Talla` enum('xxs','xs','s','m','l','xl','xxl') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `Sexo` enum('Chico', 'Chica') NOT NULL,
   `Color` varchar(50) NOT NULL,
   `Marca` varchar(50) NOT NULL,
   `Stock` int NOT NULL,
-  `Categoria` enum('Chica','Chico','unisex','niño','niña') NOT NULL
+  `Categoria` enum('Chica','Chico','unisex','niño','niña') NOT NULL,
+  `Precio` DECIMAL NOT NULL,
+  `ACTIVO`BOOLEAN
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
@@ -20,6 +23,7 @@ CREATE TABLE `User` (
   `Telefono` varchar(12) NOT NULL,
   `Direccion` varchar(50) NOT NULL,
   `ACTIVO`BOOLEAN,
+  `Categoria` enum('Cliente','Operario') NOT NULL,
   PRIMARY KEY (`ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -49,6 +53,5 @@ CREATE TABLE `LineaDePedido` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
-
-INSERT INTO `User` (`UserName`, `PassWord`, `email`, `Telefono`, `Direccion`, `ACTIVO`)
-VALUES ('dani', 'aa', 'aa@si.com', '12345678', 'av', '1');
+INSERT INTO `User` (`ID`, `UserName`, `PassWord`, `email`, `Telefono`, `Direccion`, `ACTIVO`, `Categoria`)
+VALUES ('0', 'Dani', 'aa', 'aa@gmail.com', '12345678', 'asc', '1', 'Operario');
