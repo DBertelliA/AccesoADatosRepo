@@ -13,42 +13,42 @@ html(lang="es")
                     th
                         form(method="post")
                             label(for="Talla") TALLA
-                            select(id="Talla", name="Talla", disable)
-                                option(value='xxs') xxs
-                                option(value='xs') xs
-                                option(value='s') s
-                                option(value='m') m
-                                option(value='l') l
-                                option(value='xl') xl
-                                option(value='xxl') xxl
+                            select(id="Talla", name="Talla", required, value=dato.Talla,disabled)
+                                option(value='xxs', selected = dato.Talla=='xxs') xxs
+                                option(value='xs', selected = dato.Talla=='xs') xs
+                                option(value='s', selected = dato.Talla=='s') s
+                                option(value='m', selected = dato.Talla=='m') m
+                                option(value='l', selected = dato.Talla=='l') l
+                                option(value='xl', selected = dato.Talla=='xl') xl
+                                option(value='xxl', selected = dato.Talla=='xxl') xxl
                             br
                             label(for="Sexo") SEXO
-                            select(id="Sexo", name="Sexo", disable)
-                                option(value='Chica') Chica
-                                option(value='Chico') Chico
+                            select(id="Sexo", name="Sexo", required, value=dato.Sexo, disabled)
+                                option(value='Chica', selected = dato.Sexo=='Chica') Chica
+                                option(value='Chico', selected = dato.Sexo=='Chico') Chico
                             br
                             label(for="Color") COLOR
-                            input(id="Color", name="Color", type="color", disable)
+                            input(id="Color", name="Color", type="color", value=dato.Color,disabled)
                             br
                             label(for="Marca") MARCA
-                            input(id="Marca", name="Marca", type="text", disable)
+                            input(id="Marca", name="Marca", type="text", value=dato.Marca,disabled)
                             br
                             label(for="Stock") STOCK
-                            input(id="Stock", name="Stock", type="number", disable)
+                            input(id="Stock", name="Stock", type="number", value=dato.Stock,disabled)
                             br
                             label(for="Categoria") Categoria
-                            select(id="Categoria", name="Categoria", disable)
-                                option(value='Chica') Chica
-                                option(value='Chico') Chico
-                                option(value='unisex') unisex
-                                option(value='niño') niño
-                                option(value='niña') niña
+                            select(id="Categoria", name="Categoria", required, value=dato.Categoria, disabled)
+                                option(value='Chica', selected = dato.Categoria=='Chica') Chica
+                                option(value='Chico', selected = dato.Categoria=='Chico') Chico
+                                option(value='unisex', selected = dato.Categoria=='unisex') unisex
+                                option(value='niño', selected = dato.Categoria=='niño') niño
+                                option(value='niña', selected = dato.Categoria=='niña') niña
                             br
                             label(for="Precio") PRECIO
-                            input(id="Precio", name="Precio", type="number", step="0.01", disable)
+                            input(id="Precio", name="Precio", type="number", step="0.01", value=dato.Precio, disabled)
                             br
                             label(for="ACTIVO") ACTIVO
-                            input(id="ACTIVO", name="ACTIVO", type="checkbox", disable)
+                            input(id="ACTIVO", name="ACTIVO", type="checkbox", checked = value=dato.ACTIVO==1, disabled)
                             br
-                            button(type="submit") Borrar
+                            button(type="submit") Eliminar
                             button(type="reset") Cancelar

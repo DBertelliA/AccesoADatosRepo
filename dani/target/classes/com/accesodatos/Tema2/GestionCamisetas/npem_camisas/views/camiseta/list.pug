@@ -16,6 +16,7 @@ html(lang="en")
                         th Marca 
                         th Stock 
                         th Precio
+                        th Categoria
                         th ACTIVO
                         th editar
                         th borrar
@@ -28,11 +29,12 @@ html(lang="en")
                             td(bgcolor=camiseta.Color)=camiseta.Color
                             td=camiseta.Marca 
                             td=camiseta.Stock 
-                            td=camiseta.Precio 
+                            td=camiseta.Precio
+                            td=camiseta.Categoria 
                             td=camiseta.ACTIVO==1 
                             td
                                 a(href=`./edit/${camiseta.ID}`) Editar
                             td
-                                a(href=`camiseta/del/${camiseta.ID}`) Borrar
+                                a(href=`./del/${camiseta.ID}`) Borrar
             p
                 a(href=" /admin/camiseta/add") Añadir una nueva camiseta           
