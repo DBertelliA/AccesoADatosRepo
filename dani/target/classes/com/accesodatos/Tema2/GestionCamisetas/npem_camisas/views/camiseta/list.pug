@@ -1,12 +1,8 @@
-doctype html
-html(lang="en")
-    head
-        meta(charset="UTF-8")
-        meta(name="viewport", content="width=device-width, initial-scale=1.0")
-        title Camisetas
-    body
+extends ../layouts/main
+
+block contenido
         h2 Listado de camisetas
-            table(border=1)
+            table.table
                 thead 
                     tr 
                         th ID 
@@ -26,15 +22,16 @@ html(lang="en")
                             td=camiseta.ID 
                             td=camiseta.Talla 
                             td=camiseta.Sexo 
-                            td(bgcolor=camiseta.Color)=camiseta.Color
+                            td
+                                span(style=`color:${camiseta.Color}`)=camiseta.Color
                             td=camiseta.Marca 
                             td=camiseta.Stock 
                             td=camiseta.Precio
                             td=camiseta.Categoria 
                             td=camiseta.ACTIVO==1 
                             td
-                                a(href=`./edit/${camiseta.ID}`) Editar
+                                a.btn.btn-success(href=`./edit/${camiseta.ID}`) Editar
                             td
-                                a(href=`./del/${camiseta.ID}`) Borrar
+                                a.btn.btn-danger(href=`./del/${camiseta.ID}`) Borrar
             p
                 a(href=" /admin/camiseta/add") Añadir una nueva camiseta           

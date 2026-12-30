@@ -1,0 +1,11 @@
+header
+    nav.navbar.navbar-expand-lg.navbar-light.bg-light
+        a.navbar-brand(href='/admin/camiseta/list') Inicio
+        button.navbar-toggler(type='button', data-toggle='collapse', data-target='#navbarText', aria-controls='navbarText', aria-expanded='false', aria-label='Toggle navigation')
+            span.navbar-toggler-icon
+        #navbarText.collapse.navbar-collapse
+        ul.navbar-nav.mr-auto
+            li.nav-item.active #[a.nav-link(href="/auth/login") Inicio de sesion] 
+            li.nav-item #[a.nav-link(href="/admin/camiseta/list") Listado de camisetas]
+            li.nav-item #[a.nav-link(href=href="/admin/camiseta/add") Añadir una camiseta]
+        span.navbar-text Pez

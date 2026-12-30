@@ -1,4 +1,5 @@
 const db = require('../db')
+const {urlEncoder} = require('body-parser')
 
 exports.camisetas = (req,res) => {
     let query = "SELECT * FROM Camisetas"

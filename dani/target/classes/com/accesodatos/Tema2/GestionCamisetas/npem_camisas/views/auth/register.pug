@@ -1,0 +1,21 @@
+extends ../layouts/main
+
+block contenido
+    div
+        form(method="post") 
+            label.form-label(for="User") Usuario: 
+            input.form-control(id="User",type="text",name="username")
+            br
+            label.form-label(for="Pass") Contraseña: 
+            input.form-control(id="Pass",type="password",name="password") 
+            br
+            label.form-label(for="Email") Email: 
+            input.form-control(id="Email",type="text",name="Email")
+            br
+            label.form-label(for="Telefono") Telefono: 
+            input.form-control(id="Telefono",type="tel",name="Telefono", placeholder="555-111-222", pattern="[0-9]{3}-[0-9]{3}-[0-9]{3}") 
+            br
+            label.form-label(for="Direccion") Direccion: 
+            input.form-control(id="Direccion",type="text",name="Direccion") 
+            br
+            button.btn.btn-primary(type="submit") Enviar    
