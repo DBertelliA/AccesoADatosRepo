@@ -59,6 +59,7 @@ CREATE TABLE `LineaDePedido` (
   `Pedido` int NOT NULL,
   `Producto` int NOT NULL,
   `Precio Venta` varchar(50) NOT NULL,
+  `Cantidad` INT NOT NULL,
   KEY (`ID`),
   CONSTRAINT `LineaDePedido_ibfk_1` FOREIGN KEY (`Pedido`) REFERENCES `Pedidos` (`ID`),
   CONSTRAINT `LineaDePedido_ibfk_2` FOREIGN KEY (`Producto`) REFERENCES `Camisetas` (`ID`)
@@ -114,9 +115,9 @@ Ruta | verbo HTTP | Observaciones | Perfil
 /auth/logout | GET | Cierra la sesion | Cualquiera
 /auth/logout | POST | Cierra la sesion (Hacen lo mismo) | Cualquiera
  . | ///CRUD CAMISETAS/// | .   | .
-/camiseta | GET | Muestra todas las camisetas para el cliente | CLIENTE
-/admin/camiseta | GET | Muestra todas las camisetas | OPERARIO
-/admin/camiseta/{id} | GET | Muestra la camiseta con ese ID | OPERARIO
+/camiseta/list | GET | Muestra todas las camisetas para el cliente | CLIENTE
+/admin/camiseta/list | GET | Muestra todas las camisetas | OPERARIO
+/admin/camiseta/list/{id} | GET | Muestra la camiseta con ese ID | OPERARIO
 /admin/camiseta/del/{id} | GET |  Muestra el formulario para borrar la camiseta con ese ID  | OPERARIO
 /admin/camiseta/del/{id} | POST | Borra la camiseta con ese ID (Si no podemos eliminar, entonces, desactivamos el producto) | OPERARIO
 /admin/camiseta/add | GET |  Muestra el formulario para añadir la camiseta  | OPERARIO
@@ -126,6 +127,7 @@ Ruta | verbo HTTP | Observaciones | Perfil
  . | ///CARRITO/// | .    | .
 /carrito | GET | Muestra los objetos que quieres comprar | CLIENTE
 ~~/carrito/add~~ | ~~POST~~ | ~~Añades una camiseta al carrito~~  | CLIENTE
+/carrito/camiseta | GET | Listado de tus objetos en carrito | CLIENTE  
 /carrito/add/camiseta/{id} | GET | Formualrio para añadir a mi carrito la camiseta con ese id y la cantidad (Se hace este u el anterior)  | CLIENTE
 /carrito/add/camiseta/{id} | POST | Añade a mi carrito la camiseta con ese id y su cantidad | CLIENTE
 /carrito/del/camiseta/{id} | GET | Formualrio eliminar de mi carrito una camiseta | CLIENTE

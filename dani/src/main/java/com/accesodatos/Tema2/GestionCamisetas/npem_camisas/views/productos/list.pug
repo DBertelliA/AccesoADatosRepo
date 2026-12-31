@@ -1,0 +1,24 @@
+extends ../layouts/main
+
+block contenido
+        h2 Listado de camisetas
+            table.table
+                thead 
+                    tr 
+                        th Talla 
+                        th Sexo 
+                        th Color 
+                        th Marca 
+                        th Precio
+                        th Añadir
+                tbody
+                    each camiseta in camisetas
+                        tr 
+                            td=camiseta.Talla 
+                            td=camiseta.Sexo 
+                            td
+                                span(style=`color:${camiseta.Color}`)=camiseta.Color
+                            td=camiseta.Marca 
+                            td=camiseta.Precio
+                            td
+                                a.btn.btn-success(href=`/carrito/add/camiseta/${camiseta.ID}`) Añadir 

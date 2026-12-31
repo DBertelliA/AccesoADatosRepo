@@ -11,6 +11,9 @@ const path = require('path')
 
 const camisetasRouter = require('./routes/camisetaRoute')
 const logRouter = require('./routes/camisetaLog')
+const carroRouter = require('./routes/carritoRouter')
+const camiRouter = require('./routes/camisetaListRouter')
+
 
 //Cargamos el .env (El mismo de docker)
 const dotenv = require('dotenv').config({path: './stcak_camisas/.env'})
@@ -63,6 +66,9 @@ app.use((req,res,next) => { //no se pueden tener dos nexts ejecuatdos
 
 app.use('/admin/camiseta',camisetasRouter)
 app.use('/auth',logRouter)
+app.use('/carrito', carroRouter)
+app.use('/producto', camiRouter)
+
 
 app.get('/',(req, res) => {
   res.render('index')

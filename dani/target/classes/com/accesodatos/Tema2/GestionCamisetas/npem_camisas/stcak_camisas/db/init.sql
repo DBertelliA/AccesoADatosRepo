@@ -47,11 +47,18 @@ CREATE TABLE `LineaDePedido` (
   `Pedido` int NOT NULL,
   `Producto` int NOT NULL,
   `Precio Venta` varchar(50) NOT NULL,
+  `Cantidad` INT NOT NULL,
   KEY (`ID`),
   CONSTRAINT `LineaDePedido_ibfk_1` FOREIGN KEY (`Pedido`) REFERENCES `Pedidos` (`ID`),
   CONSTRAINT `LineaDePedido_ibfk_2` FOREIGN KEY (`Producto`) REFERENCES `Camisetas` (`ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
-INSERT INTO `User` (`ID`, `UserName`, `PassWord`, `email`, `Telefono`, `Direccion`, `ACTIVO`, `Categoria`)
-VALUES ('0', 'Dani', 'aa', 'aa@gmail.com', '12345678', 'asc', '1', 'Operario');
+INSERT INTO `User` (`ID`, `UserName`, `PassWord`, `email`, `Telefono`, `Direccion`, `ACTIVO`, `Categoria`) VALUES
+(1,	'test',	'$2b$10$Zg7nk0bMTvej2nAHFKQNX.6ZI6KLvo9zJwRB3A7VGt.gr6yf8bh76',	'correo',	'111-222-333',	'si',	1,	'Operario'),
+(2,	'cliente',	'$2b$10$kVn0SD3vTbukCfuCH4.tL./EZTNKeMuGIulZf6ARrVBhuJ8rwsy7S',	'aa',	'222-333-444',	'no',	1,	'Cliente');
+
+INSERT INTO `Camisetas` (`ID`, `Talla`, `Sexo`, `Color`, `Marca`, `Stock`, `Categoria`, `Precio`, `ACTIVO`) VALUES
+(1,	'xxs',	'Chico',	'#f00000',	'Puma',	22,	'Chico',	112,	1),
+(2,	'xs',	'Chica',	'#8AFFF3',	'Nike',	2,	'Chico',	12,	1),
+(3,	'xxs',	'Chica',	'#ff4d4d',	'si',	12,	'Chico',	3,	1);
