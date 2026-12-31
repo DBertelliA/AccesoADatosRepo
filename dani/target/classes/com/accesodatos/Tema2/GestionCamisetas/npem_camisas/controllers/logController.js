@@ -7,7 +7,34 @@ exports.loginForm = (req, res) =>{
 }
 
 exports.login = (req, res) => {
-    res.render('UnderC')
+    const {username, password} = req.body
+
+    let query = "SELECT * FROM User WHERE UserName=?"
+
+    db.query(query,username,(errror,resultado) =>{
+        if(errror){
+            console.log("Error: " + errror)
+            res.send("Alguna de las credenciales no eran correctas/o el usuario no existe")
+        }else{
+            if(resultado[0]){
+                console.log("EL usuario existe")
+                //si usuario existe + habilitado y password bien
+                if(resultado[0].ACTIVO == 1 && bcrypt.compareSync(password, resultado[0].PassWord)){
+                    req.session.user = resultado[0].UserName
+                    req.session.tipo = resultado[0].Categoria
+                    console.log("pasó la verificacion")
+                    res.redirect('/')
+                }else{
+                    console.log("no lo pasó")
+                    console.log(resultado[0].ACTIVO)
+                    res.redirect('/auth/login')
+                }
+            }else{
+                console.log("usuario no existe?")
+                res.send("Alguna de las credenciales no eran correctas/o el usuario no existe")
+            }
+        }
+    })
 }
 
 exports.registerForm = (req, res) => {
@@ -32,5 +59,6 @@ exports.register = (req, res) => {
 }
 
 exports.logOut = (req, res) => {
-    res.send("Under construction")
+    req.session.destroy();
+    res.redirect('/')
 }

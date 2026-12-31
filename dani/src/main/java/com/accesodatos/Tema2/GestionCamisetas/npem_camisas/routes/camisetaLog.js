@@ -4,7 +4,7 @@ const router = express.Router()
 
 
 router.get('/login', logController.loginForm)
-//router.post('/login', logController.login)
+router.post('/login', logController.login)
 
 router.get('/logout', logController.logOut)
 
